@@ -1,0 +1,53 @@
+#!/bin/bash
+
+# --- Mostrar logo ASCII ---
+LOGO="$HOME/.config/fastfetch/logo.txt"
+if [ -f "$LOGO" ]; then
+    cat "$LOGO"
+    echo ""
+fi
+
+# --- Función para mostrar el menú ---
+function mostrar_menu() {
+    echo "==============================="
+    echo "           MENÚ TP             "
+    echo "==============================="
+    echo "1) Vim"
+    echo "2) Midnight Commander (mc)"
+    echo "3) Mostrar IP (ifconfig)"
+    echo "4) Calendario (ncal)"
+    echo "5) Lynx"
+    echo "6) Hangman (juego CLI)"
+    echo "7) Nudoku (juego CLI)"
+    echo "8) Greed (juego CLI)"
+    echo "9) Fastfetch"
+    echo "10) Calculadora (calc)"
+    echo "11) htop"
+    echo "12) Python"
+    echo "13) Salir"
+    echo "==============================="
+    read -p "Elige una opción: " opcion
+}
+
+# --- Bucle principal ---
+while true; do
+    mostrar_menu
+    case $opcion in
+        1) vim ;;
+        2) mc ;;
+        3) ifconfig ;;
+        4) ncal ;;
+        5) lynx ;;
+        6) hangman || echo "Hangman no instalado" ;;
+        7) nudoku || echo "Nudoku no instalado" ;;
+        8) greed || echo "Greed no instalado" ;;
+        9) fastfetch ;;
+        10) calc ;;
+        11) htop ;;
+        12) python3 ;;
+        13) echo "Saliendo..."; exit 0 ;;
+        *) echo "Opción inválida";;
+    esac
+    read -p "Presiona Enter para volver al menú..."
+done
+
